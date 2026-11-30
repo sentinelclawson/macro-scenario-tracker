@@ -27,10 +27,12 @@ BLOCK_RE = re.compile(r'(<script type="application/json" id="tracker-data">)(.*?
 SCEN_GROUPS = {'soft': 'deal', 'crack': 'deal', 'grind': 'nodeal', 'stag': 'nodeal', 'esc': 'esc'}
 LABELS = ['Now', 'Mar 27', 'Jun 27', 'Dec 27', 'Dec 28']
 VARS = ['ff', 'ty', 'br', 'sp']
-SIGNPOSTS = ['hormuz', 'brent', 'unemp', 'core', 'dots', 'bills', 'y30', 'hy', 'ai']
+SIGNPOSTS = ['hormuz', 'brent', 'unemp', 'core', 'dots', 'bills', 'y30', 'hy', 'ai', 'liq']
+# Weeks scored before the liquidity signpost was added (Nov 3, 2026) have the first nine only.
+SIGNPOSTS_OLD = SIGNPOSTS[:-1]
 SNAP_REQUIRED = ['ff', 'effr', 'b3m', 'b6m', 'y2', 'y10', 'y30', 'mort', 'brent', 'cpi', 'core', 'unemp', 'nfp', 'spx']
-SNAP_OPTIONAL = ['hy']
-KINDS = {'rate', 'price', 'index', 'count', 'pp'}
+SNAP_OPTIONAL = ['hy', 'liq']
+KINDS = {'rate', 'price', 'index', 'count', 'pp', 'usdb'}
 WEEK_KEYS = ['date', 'label', 'short', 'updatedLabel', 'headline', 'market', 'scenarios', 'paths',
              'snapshot', 'signposts', 'changes', 'cre', 'dates', 'sources']
 MAX_MOVE = 8
@@ -110,7 +112,7 @@ def check_week(w, errs, tag):
 
     sp = w.get('signposts') or []
     sp_ids = [x.get('id') for x in sp]
-    if sp_ids != SIGNPOSTS:
+    if sp_ids != SIGNPOSTS and sp_ids != SIGNPOSTS_OLD:
         errs.append('%s: signpost ids must be %s in order, got %s' % (tag, SIGNPOSTS, sp_ids))
     for x in sp:
         if x.get('status') not in ('deal', 'none', 'stress'):

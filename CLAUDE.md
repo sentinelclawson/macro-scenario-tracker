@@ -26,7 +26,7 @@ The scheduled task "Macro Scenario Tracker" (task id `macro-scenario-tracker`) r
 - `artifact OUT.html`: the claude.ai copy (everything from `<title>` in the head, plus the body).
 - `og`: re-renders `og.png` with headless Chrome.
 
-Data sources that must not be mixed: Brent is the ICE front-month futures price (FRED `DCOILBRENTEU` is dated spot and ran about $20 to $25 above futures in October 2026). The 30Y mortgage is the Mortgage News Daily daily index, not Freddie Mac's weekly survey. The high-yield row uses `kind` "rate" with the value in percent (3.23) and `fmt` in bps ("323 bps").
+Data sources that must not be mixed: Brent is the ICE front-month futures price (FRED `DCOILBRENTEU` is dated spot and ran about $20 to $25 above futures in October 2026). The 30Y mortgage is the Mortgage News Daily daily index, not Freddie Mac's weekly survey. The liquidity row is net Fed liquidity (WALCL minus WTREGEN minus RRPONTSYD) with `kind` "usdb", value in $B and `fmt` like "$5.83T"; the page shows it in a Liquidity panel next to the `liq` signpost. The high-yield row uses `kind` "rate" with the value in percent (3.23) and `fmt` in bps ("323 bps").
 
 Week changes are colored by meaning, not direction: green leans deal, red leans stress. The polarity lives in `GPOL` (fork groups) and `POL` (snapshot rows) in the page script. A new snapshot row needs an entry in `POL`.
 
@@ -42,8 +42,8 @@ All content lives in one JSON block in `index.html`:
 
 - Scenarios (fixed ids): `soft` Soft exit, `crack` Deal and labor cracks, `grind` Grind, `stag` Stagflation crack, `esc` Escalation. Groups: deal = soft + crack, nodeal = grind + stag, esc = esc. Each has `prob` (integers summing to 100), `story`, and `end27` levels for `ff`, `ty`, `br`, `sp`.
 - Paths: labels `["Now","Mar 27","Jun 27","Dec 27","Dec 28"]`, five numbers per scenario for `ff` (Fed funds midpoint), `ty` (10Y), `br` (Brent), `sp` (S&P 500). `end27` equals the "Dec 27" point.
-- Signposts (fixed ids): `hormuz`, `brent`, `unemp`, `core`, `dots`, `bills`, `y30`, `hy`, `ai`. Each has `now`, `status` (`deal`, `none` or `stress`), `good` and `bad` triggers.
-- Snapshot rows: `ff`, `effr`, `b3m`, `b6m`, `y2`, `y10`, `y30`, `mort`, `brent`, `cpi`, `core`, `unemp`, `nfp`, `spx`, optional `hy`. Each has `value` (number), `kind` (`rate`, `price`, `index`, `count`, `pp`), `fmt`, `asof`.
+- Signposts (fixed ids): `hormuz`, `brent`, `unemp`, `core`, `dots`, `bills`, `y30`, `hy`, `ai`, `liq` (Liquidity (Howell), added Nov 2026; earlier weeks have the first nine). Each has `now`, `status` (`deal`, `none` or `stress`), `good` and `bad` triggers.
+- Snapshot rows: `ff`, `effr`, `b3m`, `b6m`, `y2`, `y10`, `y30`, `mort`, `brent`, `cpi`, `core`, `unemp`, `nfp`, `spx`, optional `hy` and `liq`. Each has `value` (number), `kind` (`rate`, `price`, `index`, `count`, `pp`, `usdb`), `fmt`, `asof`.
 
 ## Scoring rules
 
